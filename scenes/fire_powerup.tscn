@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dxob0ip6fcppq"]
+
+[ext_resource type="Script" uid="uid://cevw2qikklhs4" path="res://scripts/FirePickup.gd" id="1_d0m44"]
+[ext_resource type="Texture2D" uid="uid://6c23ee5ocky4" path="res://assets/Icons/PowerUps/fire.png" id="1_kutx2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d0m44"]
+radius = 137.09122
+
+[node name="FirePickup" type="Area2D" unique_id=351401915]
+script = ExtResource("1_d0m44")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=817030324]
+texture = ExtResource("1_kutx2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=934612962]
+position = Vector2(-7, 3)
+shape = SubResource("CircleShape2D_d0m44")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

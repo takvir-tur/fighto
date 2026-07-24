@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://tvx38wysv0oi"]
+
+[ext_resource type="Script" uid="uid://cb2j6ifrg4ygd" path="res://scripts/fire_attack.gd" id="1_kiyxa"]
+[ext_resource type="Texture2D" uid="uid://n5vhieipyayx" path="res://assets/SpecialAttacks/FireAttack/FB001.png" id="2_gqx6m"]
+[ext_resource type="Texture2D" uid="uid://bm6wdtyuxo3pn" path="res://assets/SpecialAttacks/FireAttack/FB002.png" id="3_eycfl"]
+[ext_resource type="Texture2D" uid="uid://diigtghj8rlhf" path="res://assets/SpecialAttacks/FireAttack/FB003.png" id="4_pummf"]
+[ext_resource type="Texture2D" uid="uid://ckp8rcx58louy" path="res://assets/SpecialAttacks/FireAttack/FB004.png" id="5_i51r0"]
+[ext_resource type="Texture2D" uid="uid://2vfa4aw5m3h6" path="res://assets/SpecialAttacks/FireAttack/FB005.png" id="6_gcgrv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ew5kf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gqx6m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_eycfl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_pummf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_i51r0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gcgrv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_oa0yy"]
+radius = 7.0
+height = 28.0
+
+[node name="FireAttack" type="Area2D" unique_id=1063119012]
+script = ExtResource("1_kiyxa")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=152549534]
+sprite_frames = SubResource("SpriteFrames_ew5kf")
+autoplay = "default"
+frame = 2
+frame_progress = 0.20929544
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=153846946]
+position = Vector2(5, -1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_oa0yy")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=420513141]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
